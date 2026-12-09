@@ -754,6 +754,52 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   max-width: 920px;
 }
 
+/* Specular Light Shine Sweep across "creative performance" (Light Mode) */
+.shine-phrase {
+  display: inline-block;
+}
+
+html[data-theme="light"] .shine-phrase {
+  color: var(--text-white);
+  background-image: linear-gradient(
+    110deg,
+    var(--text-white) 0%,
+    var(--text-white) 38%,
+    #6a366a 45%,
+    #ffffff 50%,
+    #488ac9 55%,
+    var(--text-white) 62%,
+    var(--text-white) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.04em;
+  animation: creativeShineSweep 6.8s cubic-bezier(0.35, 0, 0.25, 1) 0.2s infinite;
+}
+
+@keyframes creativeShineSweep {
+  0% {
+    background-position: 100% 0;
+  }
+  48% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .shine-phrase {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
 .gradient-text {
   background: linear-gradient(120deg, #ffffff 15%, #c4b5fd 50%, var(--c-sky) 78%, var(--c-orange-soft) 100%);
   -webkit-background-clip: text;
