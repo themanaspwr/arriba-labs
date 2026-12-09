@@ -7,12 +7,12 @@
   'use strict';
 
   // =========================================================================
-  // 0. DEFAULT DARK THEME ENFORCEMENT (Do not persist or restore theme)
+  // 0. DEFAULT LIGHT THEME ENFORCEMENT (Do not persist or restore theme)
   // =========================================================================
   try {
     localStorage.removeItem('arriba_theme');
   } catch (_) {}
-  document.documentElement.removeAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', 'light');
 
   // =========================================================================
   // 1. LENIS SMOOTH SCROLL & GSAP SYNC
@@ -927,7 +927,7 @@
   const drawerThemeToggle = document.getElementById('drawer-theme-toggle');
 
   function getPreferredTheme() {
-    return 'dark'; // Always dark by default, never restore from storage
+    return 'light'; // Always light by default, never restore from storage
   }
 
   function applyTheme(theme) {
@@ -993,8 +993,8 @@
     }
   }
 
-  // Initial sync with default dark state
-  applyTheme('dark');
+  // Initial sync with default light state
+  applyTheme('light');
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
