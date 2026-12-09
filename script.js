@@ -81,11 +81,28 @@
   }
 
   // =========================================================================
-  // 3. CINEMATIC SPLASH PRELOADER (Loads, breathes for 1.35s, fades into site)
+  // 3. CINEMATIC SPLASH PRELOADER (Plays once per session on first visit only)
   // =========================================================================
   function initSplashPreloader() {
     const splash = document.getElementById('splash-preloader');
     if (!splash) return;
+
+    let alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem('arriba_splash_seen') === '1';
+      if (!alreadySeen) {
+        sessionStorage.setItem('arriba_splash_seen', '1');
+      }
+    } catch (_) {}
+
+    if (alreadySeen) {
+      splash.classList.add('is-faded');
+      splash.style.display = 'none';
+      if (splash.parentNode) {
+        splash.parentNode.removeChild(splash);
+      }
+      return;
+    }
 
     const top = document.getElementById('splash-top');
     const mid = document.getElementById('splash-mid');
