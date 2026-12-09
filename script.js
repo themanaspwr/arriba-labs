@@ -947,13 +947,14 @@
       }
     }
 
-    // Wordmark and brand logos use matching logo gradient palette in both dark and light mode
+    // Splash preloader wordmark always keeps the exact brand gradient;
+    // Header, drawer, and footer logos switch to crisp white in dark mode for contrast
     document.querySelectorAll('.arriba-wordmark-img').forEach((wmImg) => {
       wmImg.src = 'images/arriba-wordmark-gradient.png';
     });
     const brandLogos = document.querySelectorAll('.brand-logo-img, .footer-logo, .drawer-header img');
     brandLogos.forEach((img) => {
-      img.src = 'images/arriba-logo-gradient.png';
+      img.src = isLight ? 'images/arriba-logo-gradient.png' : 'images/arriba-logo-white.png';
     });
 
     // Sync client brand logos with full authentic colors in light mode
