@@ -431,7 +431,7 @@ html[data-theme="light"] .splash-preloader {
   width: 480px;
   height: 320px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.35) 0%, rgba(99, 102, 241, 0.25) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(95, 54, 128, 0.36) 0%, rgba(81, 67, 148, 0.24) 42%, rgba(72, 138, 201, 0.16) 62%, transparent 74%);
   filter: blur(55px);
   pointer-events: none;
   opacity: 0.8;
@@ -439,7 +439,7 @@ html[data-theme="light"] .splash-preloader {
 }
 
 html[data-theme="light"] .splash-ambient-glow {
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, rgba(56, 189, 248, 0.28) 50%, transparent 72%);
+  background: radial-gradient(circle, rgba(106, 54, 106, 0.24) 0%, rgba(72, 138, 201, 0.22) 52%, transparent 72%);
   filter: blur(45px);
   opacity: 0.6;
 }
@@ -504,11 +504,11 @@ html[data-theme="light"] .splash-ambient-glow {
   display: block;
   user-select: none;
   -webkit-user-drag: none;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.2));
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 20px rgba(72, 138, 201, 0.22));
 }
 
 html[data-theme="light"] .splash-chevron-img {
-  filter: drop-shadow(0 8px 20px rgba(99, 102, 241, 0.18));
+  filter: drop-shadow(0 8px 20px rgba(95, 54, 128, 0.18));
 }
 
 /* Clean "ARRIBA" Wordmark below emblem */
