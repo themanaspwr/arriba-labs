@@ -406,14 +406,14 @@
                     // Step 8: Card 5 appears and all cards remain permanently visible
                     setTimeout(() => {
                       if (card5) card5.classList.add('is-step-active');
-                    }, 350);
-                  }, 520);
-                }, 350);
-              }, 520);
-            }, 350);
-          }, 520);
-        }, 350);
-      }, 450);
+                    }, 150);
+                  }, 200);
+                }, 150);
+              }, 200);
+            }, 150);
+          }, 200);
+        }, 150);
+      }, 140);
     }
 
     // Trigger via GSAP ScrollTrigger (synced with Lenis) or IntersectionObserver fallback
