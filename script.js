@@ -545,9 +545,9 @@
     });
 
     const orbs = [
-      { x: width * 0.2, y: height * 0.3, r: 420, color: 'rgba(95, 61, 131, 0.22)', vx: 0.3, vy: 0.2 },
-      { x: width * 0.8, y: height * 0.4, r: 460, color: 'rgba(123, 67, 151, 0.18)', vx: -0.2, vy: 0.3 },
-      { x: width * 0.5, y: height * 0.8, r: 480, color: 'rgba(56, 189, 248, 0.14)', vx: 0.25, vy: -0.2 }
+      { x: width * 0.2, y: height * 0.3, r: 420, color: 'rgba(95, 54, 128, 0.22)', vx: 0.3, vy: 0.2 },
+      { x: width * 0.8, y: height * 0.4, r: 460, color: 'rgba(81, 67, 148, 0.18)', vx: -0.2, vy: 0.3 },
+      { x: width * 0.5, y: height * 0.8, r: 480, color: 'rgba(255, 180, 4, 0.10)', vx: 0.25, vy: -0.2 }
     ];
 
     function draw() {

@@ -7,15 +7,24 @@
    1. DESIGN TOKENS
    -------------------------------------------------------------------------- */
 :root {
-  /* Brand Spectrum Accents (Arriba Logo Chevron Gradient + Warm Editorial Highlight) */
-  --c-plum: #5f3d83;
-  --c-purple: #7b4397;
-  --c-indigo: #4338ca;
-  --c-cobalt: #1e3c72;
-  --c-sky: #38bdf8;
-  --c-electric: #00f2fe;
-  --c-orange: #ff7a28;
-  --c-orange-soft: #fdba74;
+  /* Brand Spectrum (Arriba Logo Chevron Gradient) */
+  --c-plum: #54184f;
+  --c-purple: #5f3680;
+  --c-indigo: #514394;
+  --c-cobalt: #488ac9;
+
+  /* Brand Accent Colour Palette (Golden Amber Spectrum) */
+  --c-accent: #ffb404;      /* 100% */
+  --c-accent-80: #fdc244;   /* 80% */
+  --c-accent-60: #fdd274;   /* 60% */
+  --c-accent-40: #ffe1a1;   /* 40% */
+  --c-accent-20: #fff1d1;   /* 20% */
+
+  /* Mapped Accent Tokens */
+  --c-sky: #ffb404;
+  --c-electric: #ffe1a1;
+  --c-orange: #ffb404;
+  --c-orange-soft: #fdc244;
 
   /* Editorial Surfaces */
   --bg-deep: #070709;
@@ -27,11 +36,11 @@
   --text-heading: #f8fafc;
   --text-body: #94a3b8;
   --text-dim: #64748b;
-  --text-accent: #38bdf8;
+  --text-accent: #ffb404;
 
   /* Hairline Borders */
   --border-line: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(56, 189, 248, 0.4);
+  --border-active: rgba(255, 180, 4, 0.45);
 
   /* Typography */
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -412,7 +421,7 @@ html[data-theme="light"] .splash-preloader {
   background: #fdfbf7;
   background-image:
     radial-gradient(at 10% 20%, rgba(244, 114, 182, 0.18) 0px, transparent 50%),
-    radial-gradient(at 90% 15%, rgba(56, 189, 248, 0.22) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(255, 180, 4, 0.22) 0px, transparent 50%),
     radial-gradient(at 50% 90%, rgba(192, 132, 252, 0.15) 0px, transparent 55%),
     linear-gradient(135deg, #fdfbf7 0%, #f5f3ff 50%, #eff6ff 100%);
 }
@@ -643,7 +652,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   overflow: visible;
   filter: 
     drop-shadow(0 28px 55px rgba(0, 0, 0, 0.62))
-    drop-shadow(0 -4px 22px rgba(56, 189, 248, 0.32))
+    drop-shadow(0 -4px 22px rgba(255, 180, 4, 0.32))
     drop-shadow(0 4px 24px rgba(168, 85, 247, 0.28));
 }
 
@@ -668,7 +677,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.75) 0%, rgba(56, 189, 248, 0.2) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 180, 4, 0.75) 0%, rgba(255, 180, 4, 0.2) 45%, transparent 70%);
   filter: blur(35px);
   pointer-events: none;
   animation: orbPulseCyan 6s ease-in-out infinite alternate;
@@ -694,7 +703,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 180, 4, 0.12) 45%, transparent 70%);
   filter: blur(12px);
   pointer-events: none;
 }
@@ -811,7 +820,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   background: var(--c-sky);
   color: #07070a;
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 12px 32px rgba(255, 180, 4, 0.35);
 }
 
 .btn-ghost {
@@ -853,7 +862,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   left: 10%;
   right: 10%;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 122, 40, 0.65) 30%, rgba(253, 186, 116, 0.85) 50%, rgba(255, 122, 40, 0.65) 70%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 180, 4, 0.65) 30%, rgba(253, 194, 68, 0.85) 50%, rgba(255, 180, 4, 0.65) 70%, transparent 100%);
   pointer-events: none;
 }
 
@@ -889,11 +898,11 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .stat-orange {
-  color: var(--c-orange, #ff7a28);
+  color: var(--c-orange, #ffb404);
   font-weight: 800;
   margin-left: 2px;
   display: inline-block;
-  text-shadow: 0 0 12px rgba(255, 122, 40, 0.35);
+  text-shadow: 0 0 12px rgba(255, 180, 4, 0.35);
 }
 
 .band-orange-dot {
@@ -901,8 +910,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--c-orange, #ff7a28);
-  box-shadow: 0 0 10px rgba(255, 122, 40, 0.7);
+  background: var(--c-orange, #ffb404);
+  box-shadow: 0 0 10px rgba(255, 180, 4, 0.7);
   margin-right: 8px;
   vertical-align: middle;
   transform: translateY(-2px);
@@ -913,12 +922,12 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   0%, 100% {
     opacity: 0.85;
     transform: translateY(-2px) scale(1);
-    box-shadow: 0 0 8px rgba(255, 122, 40, 0.6);
+    box-shadow: 0 0 8px rgba(255, 180, 4, 0.6);
   }
   50% {
     opacity: 1;
     transform: translateY(-2px) scale(1.2);
-    box-shadow: 0 0 14px rgba(255, 122, 40, 0.9);
+    box-shadow: 0 0 14px rgba(255, 180, 4, 0.9);
   }
 }
 
@@ -985,8 +994,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   gap: 8px;
   padding: 4px 12px;
   border-radius: 20px;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: rgba(255, 180, 4, 0.08);
+  border: 1px solid rgba(255, 180, 4, 0.2);
   color: var(--c-sky);
   font-size: 0.72rem;
   font-weight: 700;
@@ -999,7 +1008,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   height: 5px;
   border-radius: 50%;
   background: var(--c-orange);
-  box-shadow: 0 0 8px rgba(255, 122, 40, 0.65);
+  box-shadow: 0 0 8px rgba(255, 180, 4, 0.65);
   flex-shrink: 0;
 }
 
@@ -1083,9 +1092,9 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 .client-logo-link:hover {
   opacity: 1;
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: rgba(255, 180, 4, 0.35);
   transform: none;
-  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.14);
+  box-shadow: 0 6px 20px rgba(255, 180, 4, 0.14);
 }
 
 .client-logo-img {
@@ -1177,7 +1186,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   width: 2px;
   height: 1em;
   background: var(--c-sky);
-  box-shadow: 0 0 8px rgba(56, 189, 248, 0.75);
+  box-shadow: 0 0 8px rgba(255, 180, 4, 0.75);
   animation: tw-caret-blink 0.75s step-end infinite;
 }
 
@@ -1228,16 +1237,16 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 122, 40, 0.85) 86%, transparent 98%);
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 180, 4, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 180, 4, 0.85) 86%, transparent 98%);
   opacity: 0.45;
   transition: opacity 0.35s ease;
 }
 
 .case-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(56, 189, 248, 0.32);
+  border-color: rgba(255, 180, 4, 0.32);
   background: rgba(255, 255, 255, 0.038);
-  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.08);
+  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 180, 4, 0.08);
 }
 
 .case-card:hover::before {
@@ -1513,8 +1522,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .industry-pill:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  background: rgba(56, 189, 248, 0.06);
+  border-color: rgba(255, 180, 4, 0.35);
+  background: rgba(255, 180, 4, 0.06);
   color: var(--text-white);
   transform: translateY(-2px);
 }
@@ -1524,7 +1533,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   height: 6px;
   border-radius: 50%;
   background: var(--c-orange);
-  box-shadow: 0 0 8px rgba(255, 122, 40, 0.65);
+  box-shadow: 0 0 8px rgba(255, 180, 4, 0.65);
   flex-shrink: 0;
 }
 
@@ -1573,7 +1582,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 122, 40, 0.85) 86%, transparent 98%);
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 180, 4, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 180, 4, 0.85) 86%, transparent 98%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -1583,7 +1592,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   opacity: 1 !important;
   transform: none !important;
   pointer-events: auto !important;
-  border-color: rgba(56, 189, 248, 0.25);
+  border-color: rgba(255, 180, 4, 0.25);
 }
 
 .protocol-card[data-step="1"]::before {
@@ -1605,7 +1614,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
-  border-color: rgba(56, 189, 248, 0.25);
+  border-color: rgba(255, 180, 4, 0.25);
 }
 
 .protocol-track.is-animated .protocol-card.is-step-active::before {
@@ -1614,9 +1623,9 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 
 .protocol-card:hover {
   transform: translateY(-4px) !important;
-  border-color: rgba(56, 189, 248, 0.38);
+  border-color: rgba(255, 180, 4, 0.38);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.1);
+  box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(255, 180, 4, 0.1);
 }
 
 .protocol-card:hover::before {
@@ -1644,8 +1653,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   font-weight: 800;
   letter-spacing: 0.08em;
   color: var(--c-sky);
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(255, 180, 4, 0.08);
+  border: 1px solid rgba(255, 180, 4, 0.22);
   border-radius: 9999px;
   padding: 3px 10px;
   white-space: nowrap;
@@ -1685,7 +1694,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   height: 5px;
   border-radius: 50%;
   background: var(--c-orange);
-  box-shadow: 0 0 8px rgba(255, 122, 40, 0.55);
+  box-shadow: 0 0 8px rgba(255, 180, 4, 0.55);
   flex-shrink: 0;
   opacity: 0.9;
 }
@@ -1724,7 +1733,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 /* When connector is animated active */
 .protocol-track.is-animated .protocol-connector.is-active {
   color: var(--c-sky);
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.85));
+  filter: drop-shadow(0 0 8px rgba(255, 180, 4, 0.85));
   transform: translateX(3px);
 }
 
@@ -1878,16 +1887,16 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 122, 40, 0.85) 86%, transparent 98%);
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 180, 4, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 180, 4, 0.85) 86%, transparent 98%);
   opacity: 0.4;
   transition: opacity 0.3s ease;
 }
 
 .partner-logo-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.32);
+  border-color: rgba(255, 180, 4, 0.32);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 0 28px rgba(56, 189, 248, 0.08);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 180, 4, 0.08);
 }
 
 .partner-logo-card:hover::before {
@@ -2135,7 +2144,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   gap: 10px;
   padding: 24px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  border: 1px solid rgba(255, 180, 4, 0.22);
   border-left: 2px solid var(--c-orange);
   border-radius: 8px;
 }
@@ -2249,13 +2258,13 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   background: var(--c-sky);
   color: #07070a;
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 30px rgba(255, 180, 4, 0.35);
 }
 
 .editorial-success-box {
   display: none;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(255, 180, 4, 0.12);
+  border: 1px solid rgba(255, 180, 4, 0.35);
   border-radius: 8px;
   padding: 24px;
   text-align: center;
@@ -2343,8 +2352,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .social-pill:hover {
-  background: rgba(56, 189, 248, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(255, 180, 4, 0.12);
+  border-color: rgba(255, 180, 4, 0.4);
   color: var(--c-sky);
   transform: translateY(-2px);
 }
@@ -2447,7 +2456,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   border-color: var(--c-sky);
   color: var(--c-sky);
   transform: translateY(-3px);
-  box-shadow: 0 12px 35px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 12px 35px rgba(255, 180, 4, 0.25);
 }
 
 .btn-whatsapp-drawer {
@@ -2546,8 +2555,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
     gap: 6px;
     padding: 6px 12px;
     border-radius: 20px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.24);
+    background: rgba(255, 180, 4, 0.08);
+    border: 1px solid rgba(255, 180, 4, 0.24);
     color: var(--c-sky);
     font-size: 0.72rem;
     font-weight: 700;
@@ -2571,7 +2580,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   /* Expanded state on mobile phones */
   .case-card.is-expanded {
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(56, 189, 248, 0.35);
+    border-color: rgba(255, 180, 4, 0.35);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
 
@@ -2582,8 +2591,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   }
 
   .case-card.is-expanded .case-expand-btn {
-    background: rgba(56, 189, 248, 0.16);
-    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(255, 180, 4, 0.16);
+    border-color: rgba(255, 180, 4, 0.45);
     color: #ffffff;
   }
 
@@ -2725,9 +2734,9 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   }
 
   .comp-card-arriba {
-    border-color: rgba(56, 189, 248, 0.28);
-    background: rgba(56, 189, 248, 0.03);
-    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.08);
+    border-color: rgba(255, 180, 4, 0.28);
+    background: rgba(255, 180, 4, 0.03);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 180, 4, 0.08);
   }
 
   .comp-card-arriba::before {
@@ -2737,7 +2746,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.8) 35%, rgba(168, 85, 247, 0.7) 65%, rgba(255, 122, 40, 0.85) 90%, transparent 98%);
+    background: linear-gradient(90deg, transparent 5%, rgba(255, 180, 4, 0.8) 35%, rgba(168, 85, 247, 0.7) 65%, rgba(255, 180, 4, 0.85) 90%, transparent 98%);
   }
 
   .comp-card-header {
@@ -2919,13 +2928,13 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 5%, rgba(56, 189, 248, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 122, 40, 0.85) 86%, transparent 98%);
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 180, 4, 0.7) 35%, rgba(168, 85, 247, 0.65) 62%, rgba(255, 180, 4, 0.85) 86%, transparent 98%);
   opacity: 0.45;
   transition: opacity 0.3s ease;
 }
 
 .cap-card:hover {
-  border-color: rgba(56, 189, 248, 0.3);
+  border-color: rgba(255, 180, 4, 0.3);
   background: rgba(255, 255, 255, 0.035);
   box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
 }
@@ -2959,8 +2968,8 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(255, 180, 4, 0.08);
+  border: 1px solid rgba(255, 180, 4, 0.3);
   border-radius: 9999px;
   color: var(--c-sky);
   font-size: 0.8rem;
@@ -2976,9 +2985,9 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .cap-card-performance:hover .cap-trigger-pill {
-  background: rgba(56, 189, 248, 0.16);
+  background: rgba(255, 180, 4, 0.16);
   border-color: var(--c-sky);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 16px rgba(255, 180, 4, 0.25);
 }
 
 .cap-status-pill {
@@ -3021,10 +3030,10 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .cap-favicon-odometer {
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  color: #38bdf8;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.12);
+  background: rgba(255, 180, 4, 0.08);
+  border: 1px solid rgba(255, 180, 4, 0.22);
+  color: #ffb404;
+  box-shadow: 0 0 14px rgba(255, 180, 4, 0.12);
 }
 
 .cap-favicon-creatives {
@@ -3133,9 +3142,9 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 }
 
 .cap-card-performance.is-expanded {
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: rgba(255, 180, 4, 0.4);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.1);
+  box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 180, 4, 0.1);
 }
 
 .cap-card-performance.is-expanded::before {
@@ -3153,7 +3162,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 
 .drawer-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 180, 4, 0.3), transparent);
   margin: 32px 0 24px;
 }
 
@@ -3175,7 +3184,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
 
 .strategy-item:hover {
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(56, 189, 248, 0.25);
+  border-color: rgba(255, 180, 4, 0.25);
   transform: translateX(4px);
 }
 
@@ -3431,7 +3440,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   background: linear-gradient(135deg, #ffffff 20%, var(--c-sky) 60%, var(--c-orange) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 16px 36px rgba(56, 189, 248, 0.2));
+  filter: drop-shadow(0 16px 36px rgba(255, 180, 4, 0.2));
 }
 
 .error-kicker {
@@ -3485,7 +3494,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 20px 24px;
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 32px rgba(56, 189, 248, 0.1);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 180, 4, 0.1);
   transform: translateY(120%);
   opacity: 0;
   pointer-events: none;
@@ -3601,7 +3610,7 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.25);
   transform: scale(1.06);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 16px rgba(255, 180, 4, 0.25);
 }
 
 .theme-toggle-icon {
@@ -3717,10 +3726,14 @@ html[data-theme="light"] {
   --text-heading: #0f101a;
   --text-body: #475569;
   --text-dim: #64748b;
-  --text-accent: #2563eb;
+  --text-accent: #b87d00;
+
+  --c-sky: #b87d00;
+  --c-orange: #d99400;
+  --c-orange-soft: #fdc244;
 
   --border-line: rgba(14, 14, 23, 0.08);
-  --border-active: rgba(37, 99, 235, 0.45);
+  --border-active: rgba(255, 180, 4, 0.55);
 }
 
 html[data-theme="light"],
@@ -3899,7 +3912,7 @@ html[data-theme="light"] .count-badge {
 
 html[data-theme="light"] .count-badge::before {
   background: var(--c-orange);
-  box-shadow: 0 0 10px rgba(255, 122, 40, 0.7);
+  box-shadow: 0 0 10px rgba(255, 180, 4, 0.7);
 }
 
 html[data-theme="light"] .clients-counting-note {
@@ -4003,7 +4016,7 @@ html[data-theme="light"] .protocol-card:hover {
 }
 
 html[data-theme="light"] .protocol-card::before {
-  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.45), rgba(56, 189, 248, 0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.45), rgba(255, 180, 4, 0.45), transparent);
 }
 
 html[data-theme="light"] .protocol-step-num {
@@ -4041,7 +4054,7 @@ html[data-theme="light"] .protocol-list li {
 
 html[data-theme="light"] .protocol-dot {
   background: var(--c-orange);
-  box-shadow: 0 0 6px rgba(255, 122, 40, 0.45);
+  box-shadow: 0 0 6px rgba(255, 180, 4, 0.45);
 }
 
 html[data-theme="light"] .protocol-connector {
