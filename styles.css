@@ -582,16 +582,15 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   margin-bottom: 0;
 }
 
-/* Right Column: 3D Rolling Rupee Coin on Inclined Metallic Ramp */
+/* Full-Hero 3D Rolling Rupee Coin on Inclined Metallic Ramp (Behind Content) */
 .hero-coin-stage {
-  flex: 0 0 clamp(340px, 39vw, 540px);
-  height: 420px;
-  position: relative;
-  z-index: 4;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
 }
 
 .hero-rupee-canvas {
@@ -3380,18 +3379,12 @@ html[data-theme="light"] .shine-phrase {
   }
 
   .hero-stage-layout {
-    flex-direction: column;
-    align-items: stretch;
     min-height: auto;
     margin-bottom: 32px;
   }
 
   .hero-coin-stage {
-    flex: none;
-    width: 100%;
-    max-width: 440px;
-    height: 270px;
-    margin: 8px auto 0;
+    opacity: 0.45;
   }
 
   .hero-glass-scene {
