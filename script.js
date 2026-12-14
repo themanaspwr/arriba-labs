@@ -1030,4 +1030,501 @@
       }
     });
   }
+
+  // =========================================================================
+  // 10. HERO 3D ROLLING RUPEE COIN ON INCLINED ARCHITECTURAL RAMP
+  //     Inspired by the Nickel 3D coin-on-ramp motion: a minted 3D Rupee (₹)
+  //     coin rolls smoothly uphill along a brushed metallic ramp into a
+  //     recessed architectural vault at the summit.
+  // =========================================================================
+  function initHeroRupeeRamp() {
+    const canvas = document.getElementById('hero-rupee-canvas');
+    const stage = document.getElementById('hero-coin-stage');
+    if (!canvas || !stage) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let W = 520;
+    let H = 420;
+    let dpr = 1;
+    let isVisible = true;
+    let rafId = null;
+    let startTime = 0;
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      W = Math.max(280, rect.width || 520);
+      H = Math.max(220, rect.height || 420);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    function drawFrame(now) {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      ctx.clearRect(0, 0, W, H);
+
+      // Inclined ramp geometry (rises from bottom-left to top-right summit vault)
+      const ax = W * 0.05;
+      const ay = H * 0.89;
+      const bx = W * 0.76;
+      const by = H * 0.42;
+
+      const dx = bx - ax;
+      const dy = by - ay;
+      const rampLen = Math.hypot(dx, dy);
+      const ux = dx / rampLen; // unit vector uphill along ramp
+      const uy = dy / rampLen;
+      // Unit normal pointing perpendicular-upward from ramp surface
+      const nx = uy;
+      const ny = -ux;
+
+      // Oblique 3D depth vector (receding into background top-left)
+      const depX = -W * 0.135;
+      const depY = -H * 0.088;
+      const slabH = Math.max(18, H * 0.068);
+
+      // 4 corners of top ramp deck
+      const fA = { x: ax, y: ay };
+      const fB = { x: bx, y: by };
+      const bB = { x: bx + depX, y: by + depY };
+      const bA = { x: ax + depX, y: ay + depY };
+
+      // 1. Soft Ambient Ground Shadow underneath the ramp
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(fA.x - 10, fA.y + slabH + 14);
+      ctx.lineTo(fB.x + 28, fB.y + slabH + 22);
+      ctx.lineTo(fB.x + 48, fB.y + slabH + 44);
+      ctx.lineTo(fA.x + 12, fA.y + slabH + 34);
+      ctx.closePath();
+      const shadowGrad = ctx.createLinearGradient(fA.x, fA.y + slabH, fB.x, fB.y + slabH);
+      if (isLight) {
+        shadowGrad.addColorStop(0, 'rgba(62, 63, 110, 0.04)');
+        shadowGrad.addColorStop(0.55, 'rgba(62, 63, 110, 0.14)');
+        shadowGrad.addColorStop(1, 'rgba(62, 63, 110, 0.20)');
+      } else {
+        shadowGrad.addColorStop(0, 'rgba(0, 0, 0, 0.08)');
+        shadowGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.48)');
+        shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0.65)');
+      }
+      ctx.filter = 'blur(14px)';
+      ctx.fillStyle = shadowGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // 2. Architectural Summit Vault / Portal Box (Back Interior + Left/Top Walls)
+      const vW = W * 0.18;
+      const vH = H * 0.28;
+      const vBaseX = fB.x - 6;
+      const vBaseY = fB.y + slabH;
+      // Vault mouth plane aligns with (fB -> bB) rising vertically by vH
+      const vFrontBot = { x: fB.x, y: fB.y + 2 };
+      const vBackBot = { x: bB.x, y: bB.y + 2 };
+      const vFrontTop = { x: fB.x, y: fB.y - vH };
+      const vBackTop = { x: bB.x, y: bB.y - vH };
+      const vRightFrontTop = { x: fB.x + vW, y: fB.y - vH - vW * 0.22 };
+      const vRightBackTop = { x: bB.x + vW, y: bB.y - vH - vW * 0.22 };
+      const vRightFrontBot = { x: fB.x + vW, y: vBaseY - vW * 0.22 };
+
+      // Vault inner dark chamber (drawn BEFORE coin so coin rolls into it)
+      const cycleMs = 4200;
+      const elapsed = reduceMotion ? cycleMs * 0.44 : (now - startTime) % cycleMs;
+      const tRaw = elapsed / cycleMs;
+      // Smooth steady uphill roll from -0.08 (just entering bottom-left) to 1.06 (inside vault)
+      const progress = -0.06 + tRaw * 1.12;
+      const vaultGlowBoost = Math.max(0, 1 - Math.abs(progress - 0.94) / 0.22);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(vFrontBot.x, vFrontBot.y);
+      ctx.lineTo(vBackBot.x, vBackBot.y);
+      ctx.lineTo(vBackTop.x, vBackTop.y);
+      ctx.lineTo(vFrontTop.x, vFrontTop.y);
+      ctx.closePath();
+      const cavGrad = ctx.createLinearGradient(vBackBot.x, vBackBot.y, vFrontTop.x, vFrontTop.y);
+      if (isLight) {
+        cavGrad.addColorStop(0, '#161624');
+        cavGrad.addColorStop(0.65, '#24233a');
+        cavGrad.addColorStop(1, '#323052');
+      } else {
+        cavGrad.addColorStop(0, '#040407');
+        cavGrad.addColorStop(0.7, '#0d0d16');
+        cavGrad.addColorStop(1, '#191929');
+      }
+      ctx.fillStyle = cavGrad;
+      ctx.fill();
+
+      // Subtle warm golden inner vault pulse as coin enters
+      if (vaultGlowBoost > 0.01) {
+        const pulse = ctx.createRadialGradient(
+          (vFrontBot.x + vBackBot.x) * 0.5,
+          (vFrontBot.y + vBackBot.y) * 0.5 - 24,
+          4,
+          (vFrontBot.x + vBackBot.x) * 0.5,
+          (vFrontBot.y + vBackBot.y) * 0.5 - 24,
+          vH * 0.65
+        );
+        pulse.addColorStop(0, `rgba(255, 180, 4, ${(0.34 * vaultGlowBoost).toFixed(3)})`);
+        pulse.addColorStop(1, 'rgba(255, 180, 4, 0)');
+        ctx.fillStyle = pulse;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Vault top roof slab
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(vFrontTop.x, vFrontTop.y);
+      ctx.lineTo(vBackTop.x, vBackTop.y);
+      ctx.lineTo(vRightBackTop.x, vRightBackTop.y);
+      ctx.lineTo(vRightFrontTop.x, vRightFrontTop.y);
+      ctx.closePath();
+      const roofGrad = ctx.createLinearGradient(vBackTop.x, vBackTop.y, vRightFrontTop.x, vRightFrontTop.y);
+      if (isLight) {
+        roofGrad.addColorStop(0, '#eef0fa');
+        roofGrad.addColorStop(0.5, '#d5d9ee');
+        roofGrad.addColorStop(1, '#b5bcdb');
+      } else {
+        roofGrad.addColorStop(0, '#2e2f44');
+        roofGrad.addColorStop(0.55, '#1e1f2e');
+        roofGrad.addColorStop(1, '#12131d');
+      }
+      ctx.fillStyle = roofGrad;
+      ctx.fill();
+      ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Inclined Brushed Metallic Ramp (Top Deck + Front Vertical Slab)
+      ctx.save();
+      // Top deck polygon
+      ctx.beginPath();
+      ctx.moveTo(fA.x, fA.y);
+      ctx.lineTo(fB.x, fB.y);
+      ctx.lineTo(bB.x, bB.y);
+      ctx.lineTo(bA.x, bA.y);
+      ctx.closePath();
+
+      const deckGrad = ctx.createLinearGradient(fA.x, fA.y, fB.x, fB.y);
+      if (isLight) {
+        deckGrad.addColorStop(0, '#dcdfef');
+        deckGrad.addColorStop(0.28, '#f5f6fc');
+        deckGrad.addColorStop(0.55, '#ffffff');
+        deckGrad.addColorStop(0.82, '#d8dcf0');
+        deckGrad.addColorStop(1, '#b9c0df');
+      } else {
+        deckGrad.addColorStop(0, '#181822');
+        deckGrad.addColorStop(0.32, '#2d2e42');
+        deckGrad.addColorStop(0.58, '#3f415c');
+        deckGrad.addColorStop(0.84, '#242536');
+        deckGrad.addColorStop(1, '#14141e');
+      }
+      ctx.fillStyle = deckGrad;
+      ctx.fill();
+
+      // Subtle brushed metallic grain lines running along ramp length
+      ctx.clip();
+      ctx.strokeStyle = isLight ? 'rgba(82, 84, 142, 0.06)' : 'rgba(255, 255, 255, 0.045)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 10; g++) {
+        const frac = g / 11;
+        ctx.beginPath();
+        ctx.moveTo(fA.x + depX * frac, fA.y + depY * frac);
+        ctx.lineTo(fB.x + depX * frac, fB.y + depY * frac);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Front vertical slab face of ramp
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(fA.x, fA.y);
+      ctx.lineTo(fB.x, fB.y);
+      ctx.lineTo(fB.x, fB.y + slabH);
+      ctx.lineTo(fA.x, fA.y + slabH);
+      ctx.closePath();
+      const frontGrad = ctx.createLinearGradient(fA.x, fA.y, fB.x, fB.y);
+      if (isLight) {
+        frontGrad.addColorStop(0, '#787aa8');
+        frontGrad.addColorStop(0.5, '#52548e');
+        frontGrad.addColorStop(1, '#363763');
+      } else {
+        frontGrad.addColorStop(0, '#161622');
+        frontGrad.addColorStop(0.5, '#11111a');
+        frontGrad.addColorStop(1, '#09090e');
+      }
+      ctx.fillStyle = frontGrad;
+      ctx.fill();
+
+      // Crisp specular chamfer highlight along the front-top ramp ridge
+      ctx.beginPath();
+      ctx.moveTo(fA.x, fA.y);
+      ctx.lineTo(fB.x, fB.y);
+      ctx.strokeStyle = isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(255, 255, 255, 0.34)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Rolling 3D Embossed Metallic Rupee Coin (₹)
+      //    Clipped to the left of the vault entrance plane so it physically rolls INSIDE the vault!
+      const coinR = Math.max(30, Math.min(48, W * 0.092));
+      const coinAlpha =
+        progress < 0.04
+          ? Math.max(0, (progress + 0.06) / 0.1)
+          : progress > 0.96
+          ? Math.max(0, (1.06 - progress) / 0.1)
+          : 1;
+
+      if (coinAlpha > 0.01) {
+        // Centerline of the ramp deck (halfway along depth vector)
+        const trackX = ax + depX * 0.5 + dx * progress;
+        const trackY = ay + depY * 0.5 + dy * progress;
+
+        // Coin center sits perpendicular-upward from the ramp contact point by coinR
+        const cx = trackX + nx * coinR;
+        const cy = trackY + ny * coinR;
+
+        // Exact no-slip rolling angle (clockwise as coin rolls uphill)
+        const distTraveled = progress * rampLen;
+        const rollAngle = distTraveled / coinR;
+
+        ctx.save();
+        ctx.globalAlpha = coinAlpha;
+
+        // Clip strictly to the region in front of the vault's front wall (x <= fB.x + 2)
+        // so the coin disappears smoothly inside the vault slot!
+        ctx.beginPath();
+        ctx.rect(0, 0, fB.x + 1, H);
+        ctx.clip();
+
+        // 4A. Contact shadow cast directly on the ramp deck under the coin
+        ctx.save();
+        ctx.translate(trackX, trackY);
+        ctx.rotate(Math.atan2(dy, dx));
+        // Soft stretched shadow
+        const shGrad = ctx.createRadialGradient(4, 2, 2, 4, 2, coinR * 1.15);
+        shGrad.addColorStop(0, isLight ? 'rgba(30, 28, 60, 0.36)' : 'rgba(0, 0, 0, 0.72)');
+        shGrad.addColorStop(0.55, isLight ? 'rgba(30, 28, 60, 0.14)' : 'rgba(0, 0, 0, 0.32)');
+        shGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.ellipse(4, 2, coinR * 1.12, coinR * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 4B. 3D Extruded Cylindrical Metallic Coin Edge (Milled Rim)
+        const thickX = -9.5;
+        const thickY = -5.5;
+        const slices = 14;
+        const rx = coinR * 0.86; // slight 3D perspective foreshortening
+        const ry = coinR;
+
+        for (let s = slices; s >= 1; s--) {
+          const f = s / slices;
+          const sx = cx + thickX * f;
+          const sy = cy + thickY * f;
+
+          ctx.beginPath();
+          ctx.ellipse(sx, sy, rx, ry, -0.14, 0, Math.PI * 2);
+          const edgeGrad = ctx.createLinearGradient(sx - rx, sy - ry, sx + rx, sy + ry);
+          edgeGrad.addColorStop(0, '#9c6b00');
+          edgeGrad.addColorStop(0.28, '#ffd466');
+          edgeGrad.addColorStop(0.52, '#b87d00');
+          edgeGrad.addColorStop(0.76, '#ffe6a8');
+          edgeGrad.addColorStop(1, '#6e4900');
+          ctx.fillStyle = edgeGrad;
+          ctx.fill();
+        }
+
+        // Subtle rotating reeding/milling glints on the back rim
+        ctx.save();
+        const notchCount = 24;
+        for (let n = 0; n < notchCount; n++) {
+          const a = rollAngle + (n / notchCount) * Math.PI * 2;
+          const px = Math.cos(a) * rx;
+          const py = Math.sin(a) * ry;
+          // Only draw notches on the visible top-left extruded side
+          if (px * thickX + py * thickY > 0) {
+            const rot = -0.14;
+            const rpx = px * Math.cos(rot) - py * Math.sin(rot);
+            const rpy = px * Math.sin(rot) + py * Math.cos(rot);
+            ctx.beginPath();
+            ctx.moveTo(cx + rpx, cy + rpy);
+            ctx.lineTo(cx + rpx + thickX * 0.92, cy + rpy + thickY * 0.92);
+            ctx.strokeStyle = n % 2 === 0 ? 'rgba(255, 241, 209, 0.35)' : 'rgba(90, 56, 0, 0.32)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // 4C. Front Minted Coin Face (Metallic Gold/Amber Spectrum)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.14);
+        ctx.scale(0.86, 1);
+
+        // Outer metallic coin disc
+        const faceGrad = ctx.createLinearGradient(-coinR, -coinR, coinR, coinR);
+        faceGrad.addColorStop(0, '#fff1d1');
+        faceGrad.addColorStop(0.22, '#fdc244');
+        faceGrad.addColorStop(0.50, '#ffb404');
+        faceGrad.addColorStop(0.78, '#d48d00');
+        faceGrad.addColorStop(1, '#ffe1a1');
+
+        ctx.beginPath();
+        ctx.arc(0, 0, coinR, 0, Math.PI * 2);
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+
+        // Crisp outer rim highlight
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = 'rgba(255, 248, 228, 0.85)';
+        ctx.stroke();
+
+        // Recessed inner minted dish
+        const innerR = coinR * 0.82;
+        const dishGrad = ctx.createRadialGradient(-coinR * 0.25, -coinR * 0.25, 2, 0, 0, innerR);
+        dishGrad.addColorStop(0, '#ffe1a1');
+        dishGrad.addColorStop(0.45, '#ffb404');
+        dishGrad.addColorStop(0.92, '#c88400');
+        dishGrad.addColorStop(1, '#9c6400');
+
+        ctx.beginPath();
+        ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+        ctx.fillStyle = dishGrad;
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = 'rgba(122, 74, 0, 0.42)';
+        ctx.stroke();
+
+        // Rotating minted decorative ticks + central Indian Rupee Symbol (₹)
+        ctx.save();
+        ctx.rotate(rollAngle);
+
+        // Fine minted inner dotted ring
+        ctx.beginPath();
+        ctx.setLineDash([1.6, 5.4]);
+        ctx.arc(0, 0, coinR * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 245, 218, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Embossed Rupee Symbol (₹) in the center (engraved shadow + metallic highlight)
+        const fontSize = Math.round(coinR * 1.02);
+        ctx.font = `700 ${fontSize}px 'Space Grotesk', 'Manrope', sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Underside engraved shadow
+        ctx.fillStyle = 'rgba(105, 62, 0, 0.55)';
+        ctx.fillText('\u20B9', 1.4, 2.2);
+
+        // Bright minted highlight
+        ctx.fillStyle = '#fff7e0';
+        ctx.fillText('\u20B9', -0.8, -0.6);
+
+        // Core metallic gold face
+        ctx.fillStyle = '#ffe1a1';
+        ctx.fillText('\u20B9', 0, 0.5);
+        ctx.restore();
+
+        // Dynamic diagonal specular light glint sweeping across the rolling coin
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, coinR, 0, Math.PI * 2);
+        ctx.clip();
+        const glintPos = ((progress * 2.2) % 1.4 - 0.7) * coinR * 2.2;
+        const glintGrad = ctx.createLinearGradient(glintPos - 18, -coinR, glintPos + 18, coinR);
+        glintGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        glintGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.34)');
+        glintGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = glintGrad;
+        ctx.fillRect(-coinR, -coinR, coinR * 2, coinR * 2);
+        ctx.restore();
+
+        ctx.restore(); // end front face transform
+        ctx.restore(); // end coin clip + alpha
+      }
+
+      // 5. Vault Front Right Pillar Wall (drawn OVER the coin so the coin cleanly passes behind it!)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(vFrontTop.x, vFrontTop.y);
+      ctx.lineTo(vRightFrontTop.x, vRightFrontTop.y);
+      ctx.lineTo(vRightFrontBot.x, vRightFrontBot.y);
+      ctx.lineTo(fB.x, vBaseY);
+      ctx.closePath();
+      const wallGrad = ctx.createLinearGradient(vFrontTop.x, vFrontTop.y, vRightFrontBot.x, vRightFrontBot.y);
+      if (isLight) {
+        wallGrad.addColorStop(0, '#5f3680');
+        wallGrad.addColorStop(0.52, '#514394');
+        wallGrad.addColorStop(1, '#3b4f94');
+      } else {
+        wallGrad.addColorStop(0, '#222335');
+        wallGrad.addColorStop(0.55, '#151624');
+        wallGrad.addColorStop(1, '#0b0b13');
+      }
+      ctx.fillStyle = wallGrad;
+      ctx.fill();
+
+      // Crisp specular entrance edge line
+      ctx.beginPath();
+      ctx.moveTo(vFrontTop.x, vFrontTop.y);
+      ctx.lineTo(fB.x, vBaseY);
+      ctx.strokeStyle = isLight ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 180, 4, 0.38)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function loop(now) {
+      if (!startTime) startTime = now;
+      if (isVisible) {
+        drawFrame(now);
+      }
+      if (!reduceMotion && isVisible) {
+        rafId = requestAnimationFrame(loop);
+      } else {
+        rafId = null;
+      }
+    }
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const heroSec = document.getElementById('hero') || stage;
+      const io = new IntersectionObserver(
+        (entries) => {
+          const wasVisible = isVisible;
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) {
+            rafId = requestAnimationFrame(loop);
+          } else if (!isVisible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(heroSec);
+    }
+
+    if (reduceMotion) {
+      drawFrame(0);
+    } else {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  initHeroRupeeRamp();
 })();
