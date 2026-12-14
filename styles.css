@@ -568,35 +568,16 @@ html[data-theme="light"] .splash-wordmark-wrap .arriba-wordmark-img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(24px, 3vw, 48px);
   margin-bottom: 48px;
   min-height: 440px;
 }
 
 /* Hero Content Block */
 .hero-content-block {
-  flex: 1 1 58%;
-  max-width: 720px;
+  max-width: 740px;
   position: relative;
   z-index: 5;
   margin-bottom: 0;
-}
-
-/* Full-Hero 3D Rolling Rupee Coin on Inclined Metallic Ramp (Behind Content) */
-.hero-coin-stage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.hero-rupee-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 /* --------------------------------------------------------------------------
@@ -3381,10 +3362,6 @@ html[data-theme="light"] .shine-phrase {
   .hero-stage-layout {
     min-height: auto;
     margin-bottom: 32px;
-  }
-
-  .hero-coin-stage {
-    opacity: 0.45;
   }
 
   .hero-glass-scene {
